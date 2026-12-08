@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence, useInView } from "motion/react";
 import { NMKBand, ContactForm, SharedFooter } from "./Home";
 import { ActionButton } from "../components/ActionButton";
-import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.webp";
 import lumeTechImg from "@/imports/Works/LumeTech.webp";
 import glennsImg from "@/imports/Works/Glenns.webp";
 import medibankImg from "@/imports/Works/Medibank.webp";
@@ -23,9 +22,6 @@ import mobileDesignsImg from "@/imports/Works/Mobile Designs.webp";
 import dashboardImg from "@/imports/Works/Dashboard.webp";
 import animationImg from "@/imports/Works/Animation.webp";
 import loginPageDesignImg from "@/imports/Works/Login Page Design.webp";
-
-void nmkLogoImg;
-
 
 const F = "Urbanist,sans-serif";
 
@@ -82,16 +78,18 @@ const CURRENTLY_WORKING_ON = [
   },
 ];
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 /* ── Animated section reveal wrapper ─────────────────── */
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, amount: 0.1 });
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 52 }}
+      initial={{ opacity: 0, y: 32 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -130,6 +128,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
       {project && (
         <motion.div
           key="works-project-modal"
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -141,7 +140,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
             initial={{ opacity: 0, y: 48, scale: 0.93 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            transition={{ duration: 0.42 }}
+            transition={{ duration: 0.42, ease: EASE }}
             onClick={e => e.stopPropagation()}
             style={{ background: "var(--c-card)", borderRadius: 24, overflow: "hidden", width: "100%", maxWidth: 960, maxHeight: "94dvh", display: "flex", flexDirection: "column", boxShadow: "0 80px 200px rgba(0,0,0,0.98), 0 0 0 1px rgba(255,255,255,0.07)" }}
           >
@@ -179,7 +178,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
             </div>
 
             {/* Body */}
-            <div style={{ padding: "clamp(20px,3vw,40px)", display: "flex", flexDirection: "column", gap: 24, overflowY: "auto", overscrollBehavior: "contain" }}>
+            <div data-lenis-prevent style={{ padding: "clamp(20px,3vw,40px)", display: "flex", flexDirection: "column", gap: 24, overflowY: "auto", overscrollBehavior: "contain" }}>
               <p style={{ fontFamily: F, fontSize: "clamp(14px,1.2vw,17px)", color: "var(--c-text-2)", margin: 0, lineHeight: 1.85 }}>{project.desc}</p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 {project.tags.map(t => (
@@ -215,14 +214,14 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
 /* ── Project Card ─────────────────────────────────────── */
 function ProjectCard({ project, index, onClick }: { project: Project; index: number; onClick: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, amount: 0.08 });
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 52 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.75, delay: (index % 4) * 0.1 }}
+      initial={{ opacity: 0, y: 32, scale: 0.98 }}
+      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+      transition={{ duration: 0.65, delay: (index % 4) * 0.07, ease: EASE }}
       onClick={onClick}
       className="proj-card"
       style={{ cursor: "pointer", borderRadius: 16, overflow: "hidden", background: "var(--c-card)", border: "1px solid var(--c-border)", position: "relative" }}
@@ -306,9 +305,6 @@ export function Works() {
         /* Search */
         .works-search::placeholder { color: var(--c-text-3); }
         .works-search:focus { outline: none; }
-
-        /* Smooth page scroll */
-        html { scroll-behavior: smooth; }
 
         /* Mobile card image aspect */
         @media (max-width: 520px) {
@@ -485,15 +481,23 @@ export function Works() {
               }
             `}</style>
             <div className="currently-working-grid">
-              {CURRENTLY_WORKING_ON.map((project) => (
-                <div key={project.title} className="currently-working-card" style={{ background: "var(--c-card)", border: "1px solid var(--c-border)", borderRadius: 16, padding: "clamp(16px, 2vw, 20px)", width: "100%", minWidth: 0, boxSizing: "border-box" }}>
+              {CURRENTLY_WORKING_ON.map((project, i) => (
+                <motion.div
+                  key={project.title}
+                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
+                  className="currently-working-card"
+                  style={{ background: "var(--c-card)", border: "1px solid var(--c-border)", borderRadius: 16, padding: "clamp(16px, 2vw, 20px)", width: "100%", minWidth: 0, boxSizing: "border-box" }}
+                >
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 10 }}>
                     <span style={{ fontFamily: F, fontSize: 10, fontWeight: 700, color: "var(--c-text-3)", letterSpacing: "0.12em", textTransform: "uppercase" }}>{project.status}</span>
                   </div>
                   <h3 className="currently-working-title" style={{ fontFamily: F, fontSize: "clamp(22px, 2vw, 30px)", fontWeight: 700, color: "var(--c-text)", margin: "0 0 12px", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{project.title}</h3>
                   <p style={{ fontFamily: F, fontSize: "clamp(13px, 1.5vw, 15px)", color: "var(--c-text-2)", lineHeight: 1.7, margin: "0 0 12px" }}>{project.description}</p>
                   <p style={{ fontFamily: F, fontSize: "clamp(12px, 1.35vw, 14px)", color: "var(--c-text-3)", lineHeight: 1.7, margin: 0 }}>{project.short}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

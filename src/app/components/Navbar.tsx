@@ -85,7 +85,7 @@ export function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           style={{
             background: isDark ? "rgba(17,17,17,0.92)" : "rgba(242,240,235,0.95)",
             backdropFilter: "blur(20px)",

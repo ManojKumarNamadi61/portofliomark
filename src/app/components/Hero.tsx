@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Linkedin, Dribbble, Github, Instagram, ArrowDown } from "lucide-react";
-import resumePdf from "@/imports/NamadiManojKumar_Resume_2026.pdf";
+import resumePdf from "@/imports/NamadiManojKumar_Resume_2026.pdf.pdf";
 
 const roles = ["Product Designer","UI/UX Specialist","Web Developer","Framer Expert"];
 

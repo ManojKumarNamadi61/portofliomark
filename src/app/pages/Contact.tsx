@@ -1,13 +1,8 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { usePage } from "../PageContext";
-import svgPaths from "@/imports/Contact/svg-w4n5wo9b0b";
-
-import heroBgImg from "@/imports/Contact/952a57729160cca422e31f4ca9d638903a0d69df.png";
 import profileImg from "@/imports/Contact/42827f7d40b6377532fe0a1ad710c187ed17b2d4.png";
-import nmkLogoImg from "@/imports/HomePage-1/Logo-Without-BG.png";
-
-void svgPaths;
+import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.webp";
 
 const I = "Urbanist,sans-serif";
 

@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { Github, Linkedin, Instagram, Dribbble } from "lucide-react";
 import { usePage } from "../PageContext";
 import { useTheme } from "../ThemeContext";
@@ -20,6 +20,8 @@ import resumePdf from "@/imports/NamadiManojKumar_Resume_2026.pdf.pdf";
 
 const I = "Urbanist,sans-serif";
 const U = "Urbanist,sans-serif";
+const EASE = [0.22, 1, 0.36, 1] as const;
+const VIEWPORT = { once: true, amount: 0.12 } as const;
 
 function Section({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
@@ -39,7 +41,6 @@ function PillBtn({ label, dark = false, onClick }: { label: string; dark?: boole
    1. HERO — editorial split layout
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function Hero() {
-  const { setPage } = usePage();
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
@@ -51,16 +52,16 @@ function Hero() {
     ? "radial-gradient(ellipse 120% 100% at 50% 100%, rgba(0,0,0,0.35) 0%, transparent 100%)"
     : "radial-gradient(ellipse 120% 100% at 50% 100%, rgba(255,255,255,0.22) 0%, transparent 100%)";
   const dotColor = isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.035)";
-  const eyebrowColor = isDark ? "rgba(255,255,255,0.3)" : "rgba(15,15,15,0.4)";
   const h1Color = isDark ? "#fff" : "#0f0f0f";
-  const tagBg = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.05)";
-  const tagBorder = isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)";
-  const tagColor = isDark ? "rgba(255,255,255,0.5)" : "rgba(15,15,15,0.55)";
 
   return (
     <section style={{ background: "var(--c-bg)", paddingBottom: 4, paddingTop: 80, transition: "background 0.3s ease" }}>
       <Section>
-        <div style={{
+        <motion.div
+          initial={{ opacity: 0, y: 18, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.85, ease: EASE }}
+          style={{
           borderRadius: 16,
           minHeight: "calc(100svh - 100px)",
           position: "relative", overflow: "hidden",
@@ -69,7 +70,11 @@ function Hero() {
           transition: "background 0.3s ease",
         }}>
           {/* Background image — right half only */}
-          <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+          <motion.div
+            initial={{ scale: 1.06, opacity: 0.85 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.25, ease: EASE }}
+            style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
             <img src={heroBgImg} alt="" aria-hidden {...({ fetchpriority: "high" } as Record<string, string>)} decoding="async" style={{
               position: "absolute", inset: 0, width: "100%", height: "100%",
               objectFit: "cover", objectPosition: "center top",
@@ -78,7 +83,7 @@ function Hero() {
             <div style={{ position: "absolute", inset: 0, background: leftGrad, transition: "background 0.3s ease" }} />
             {/* Subtle vignette */}
             <div style={{ position: "absolute", inset: 0, background: vignette }} />
-          </div>
+          </motion.div>
 
           {/* Dot-grid texture overlay */}
           <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(${dotColor} 1px, transparent 1px)`, backgroundSize: "28px 28px", pointerEvents: "none" }} />
@@ -87,12 +92,12 @@ function Hero() {
           <div style={{ position: "relative", zIndex: 2, flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center", padding: "clamp(32px,5vw,72px) clamp(24px,3vw,48px)", gap: "clamp(28px,3.5vw,44px)" }}>
             <motion.div
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.65, delay: 0.18, ease: EASE }}
               style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}
             >
               <motion.div
-                initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 12, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
                 style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(74,222,128,0.08)", border: "1px solid rgba(74,222,128,0.2)", borderRadius: 100, padding: "7px 16px" }}
               >
                 <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#4ade80", boxShadow: "0 0 8px rgba(74,222,128,0.9)", animation: "hero-pulse 2s ease-in-out infinite", flexShrink: 0 }} />
@@ -100,8 +105,8 @@ function Hero() {
               </motion.div>
 
               <motion.h1
-                initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.22, ease: EASE }}
                 style={{ fontFamily: U, fontWeight: 400, fontSize: "clamp(40px,7.5vw,77px)", color: h1Color, letterSpacing: "-0.04em", lineHeight: 0.95, margin: 0, maxWidth: "14ch", transition: "color 0.3s ease" }}
               >
                 {"Design\nthat works.\nCode that\nships."}
@@ -109,7 +114,7 @@ function Hero() {
             </motion.div>
           </div>
 
-        </div>
+        </motion.div>
       </Section>
       <style>{`
         @keyframes hero-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.75)}}
@@ -129,12 +134,14 @@ function StatsBar() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0", transition: "background 0.3s ease" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 56 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}
+        >
+          <div
             style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 }}
             className="stats-grid"
           >
@@ -145,18 +152,18 @@ function StatsBar() {
             ].map((s, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                viewport={VIEWPORT}
+                transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
                 style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(16px,2vw,28px)", display: "flex", flexDirection: "column", gap: 8 }}
               >
                 <span style={{ fontFamily: U, fontWeight: 700, fontSize: "clamp(32px,4.5vw,56px)", color: "var(--c-text)", letterSpacing: "-0.04em", lineHeight: 1 }}>{s.num}</span>
                 <span style={{ fontFamily: I, fontSize: "clamp(12px,1.2vw,15px)", fontWeight: 500, color: "var(--c-text-2)" }}>{s.label}</span>
               </motion.div>
             ))}
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </Section>
       <style>{`@media(max-width:640px){.stats-grid{grid-template-columns:1fr 1fr!important}} @media(max-width:380px){.stats-grid{grid-template-columns:1fr!important}}`}</style>
     </section>
@@ -171,13 +178,19 @@ function AboutSnippet() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0", transition: "background 0.3s ease" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8, overflow: "hidden" }}
+        >
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }} className="about-cols">
             <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
               style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(24px,3vw,48px)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 40, minHeight: "clamp(320px,35vw,480px)" }}>
               <div>
                 <p style={{ fontFamily: I, fontWeight: 600, fontSize: 11, color: "var(--c-text-3)", margin: "0 0 20px", letterSpacing: "0.12em", textTransform: "uppercase" }}>About Me</p>
@@ -202,10 +215,10 @@ function AboutSnippet() {
               </div>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, x: 24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.65, delay: 0.12, ease: EASE }}
               style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div style={{ flex: 1, background: "var(--c-card)", borderRadius: 12, overflow: "hidden", minHeight: "clamp(220px,28vw,360px)" }}>
                 <img src={profileImg} alt="Namadi Manoj Kumar" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
@@ -217,7 +230,7 @@ function AboutSnippet() {
               </div>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </Section>
       <style>{`
         .about-cols{grid-template-columns:1fr 1fr}
@@ -274,6 +287,7 @@ function ProjectPopup({ project, onClose }: { project: FeaturedProject | null; o
       {project && (
         <motion.div
           key="home-project-modal"
+          data-lenis-prevent
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
@@ -311,7 +325,7 @@ function ProjectPopup({ project, onClose }: { project: FeaturedProject | null; o
                 <h2 style={{ fontFamily: U, fontWeight: 700, fontSize: "clamp(22px,3.5vw,40px)", color: "#ffffff", margin: 0, letterSpacing: "-0.03em", lineHeight: 1.1 }}>{project.title}</h2>
               </div>
             </div>
-            <div style={{ padding: "clamp(20px,3vw,36px)", display: "flex", flexDirection: "column", gap: 20, overflowY: "auto", overscrollBehavior: "contain" }}>
+            <div data-lenis-prevent style={{ padding: "clamp(20px,3vw,36px)", display: "flex", flexDirection: "column", gap: 20, overflowY: "auto", overscrollBehavior: "contain" }}>
               <p style={{ fontFamily: I, fontSize: "clamp(14px,1.2vw,16px)", color: "var(--c-text-2)", margin: 0, lineHeight: 1.7 }}>{project.desc}</p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 {project.tags.map(t => (
@@ -350,12 +364,18 @@ function SelectedWorks() {
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
       <ProjectPopup project={selected} onClose={() => setSelected(null)} />
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}
+        >
           <motion.div
-            initial={{ opacity: 0, y: 44 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
             style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(18px,2.5vw,32px)", marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}
           >
             <div>
@@ -368,10 +388,10 @@ function SelectedWorks() {
           <div className="works-grid-home">
             {FEATURED.map((p, i) => (
               <motion.div key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.65, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 28, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={VIEWPORT}
+                transition={{ duration: 0.65, delay: (i % 3) * 0.08, ease: EASE }}
                 onClick={() => setSelected(p)}
                 className="work-card-home"
               >
@@ -399,7 +419,7 @@ function SelectedWorks() {
               </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </Section>
       <style>{`
         /* ── Desktop: 3-col grid ── */
@@ -523,12 +543,18 @@ export function ServicesSection() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}
+        >
           <motion.div
-            initial={{ opacity: 0, y: 44 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
             style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(18px,2.5vw,32px)", marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}
           >
             <div>
@@ -541,10 +567,10 @@ export function ServicesSection() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 8 }} className="svc-bento">
             {SERVICES.map((s, i) => (
               <motion.div key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.65, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 28, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={VIEWPORT}
+                transition={{ duration: 0.65, delay: (i % 2) * 0.09, ease: EASE }}
                 className="svc-card"
                 style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(22px,2.5vw,36px)", display: "flex", flexDirection: "column", gap: 0, position: "relative", overflow: "hidden", minHeight: "clamp(220px,22vw,300px)", transition: "background 0.25s" }}
               >
@@ -572,7 +598,7 @@ export function ServicesSection() {
               </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </Section>
       <style>{`
         .svc-bento{grid-template-columns:repeat(2,1fr)}
@@ -598,12 +624,18 @@ function ProcessSection() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}
+        >
           <motion.div
-            initial={{ opacity: 0, y: 44 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
             style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(18px,2.5vw,32px)", marginBottom: 8 }}
           >
             <p style={{ fontFamily: I, fontWeight: 600, fontSize: 11, color: "var(--c-text-3)", margin: "0 0 8px", letterSpacing: "0.12em", textTransform: "uppercase" }}>How I Work</p>
@@ -612,10 +644,10 @@ function ProcessSection() {
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             {STEPS.map((s, i) => (
               <motion.div key={i}
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT}
+                transition={{ duration: 0.55, delay: i * 0.07, ease: EASE }}
                 style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(16px,2vw,24px) clamp(18px,2.5vw,32px)", display: "flex", alignItems: "center", gap: "clamp(16px,3vw,48px)" }}
               >
                 <span style={{ fontFamily: U, fontWeight: 700, fontSize: "clamp(28px,3.5vw,48px)", color: "var(--c-subtle)", letterSpacing: "-0.04em", flexShrink: 0, minWidth: "2.5ch" }}>{s.n}</span>
@@ -627,7 +659,7 @@ function ProcessSection() {
               </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </Section>
     </section>
   );
@@ -637,14 +669,22 @@ function ProcessSection() {
    SHARED — NMK Band (blue image section)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 export function NMKBand() {
+  const bandRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: bandRef,
+    offset: ["start end", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
       <Section>
         <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          ref={bandRef}
+          initial={{ opacity: 0, y: 28, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.7, ease: EASE }}
           style={{
             borderRadius: 16, overflow: "hidden",
             height: "clamp(200px,24vw,380px)",
@@ -652,11 +692,28 @@ export function NMKBand() {
             display: "flex", alignItems: "center", justifyContent: "center",
           }}
         >
-          <img src={footerBgImg} alt="" aria-hidden loading="lazy" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          <motion.img
+            src={footerBgImg}
+            alt=""
+            aria-hidden
+            loading="lazy"
+            decoding="async"
+            style={{ position: "absolute", inset: "-12% 0", width: "100%", height: "124%", objectFit: "cover", y: bgY }}
+          />
           {/* blue tint overlay */}
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(30,40,100,0.72) 0%, rgba(60,20,80,0.6) 100%)", mixBlendMode: "multiply" }} />
           <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.38)" }} />
-          <img src={nmkLogoImg} alt="NMK" loading="lazy" decoding="async" style={{ position: "relative", zIndex: 1, height: "clamp(52px,9vw,130px)", objectFit: "contain", filter: "brightness(1.1)" }} />
+          <motion.img
+            src={nmkLogoImg}
+            alt="NMK"
+            loading="lazy"
+            decoding="async"
+            initial={{ opacity: 0, scale: 0.92 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.75, delay: 0.1, ease: EASE }}
+            style={{ position: "relative", zIndex: 1, height: "clamp(52px,9vw,130px)", objectFit: "contain", filter: "brightness(1.1)" }}
+          />
         </motion.div>
       </Section>
     </section>
@@ -670,14 +727,20 @@ export function ContactForm() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8, overflow: "hidden" }}
+        >
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 8 }} className="cf-layout">
             {/* left: contact info */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
               style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(20px,2.5vw,36px)", flex: 1 }}>
                 <p style={{ fontFamily: I, fontWeight: 600, fontSize: 11, color: "var(--c-text-3)", margin: "0 0 12px", letterSpacing: "0.12em", textTransform: "uppercase" }}>Contact</p>
@@ -733,10 +796,10 @@ export function ContactForm() {
 
   <motion.div
     className="had-card"
-    initial={{ opacity: 0, x: 20 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    viewport={{ once: true, margin: "-60px" }}
-    transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={VIEWPORT}
+    transition={{ duration: 0.65, delay: 0.12, ease: EASE }}
     style={{
       position: "relative",
       background: "var(--had-bg)",
@@ -793,7 +856,7 @@ export function ContactForm() {
   </motion.div>
 </>
           </div>
-        </div>
+        </motion.div>
       </Section>
       <style>{`
         .cf-layout{grid-template-columns:1fr 1.5fr}
@@ -811,12 +874,18 @@ export function SharedFooter() {
   return (
     <section style={{ background: "var(--c-surface)", padding: "4px 0 16px" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}
+        >
           <motion.div
-            initial={{ opacity: 0, y: 44 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
             style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(20px,2.5vw,32px)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}
           >
             <img src={nmkLogoImg} alt="NMK" loading="lazy" decoding="async" style={{ height: 28, objectFit: "contain" }} />
@@ -835,7 +904,13 @@ export function SharedFooter() {
             </div>
           </motion.div>
           {/* Social icons row */}
-          <div style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(14px,1.8vw,22px) clamp(16px,2vw,28px)", marginTop: 8, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
+            style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(14px,1.8vw,22px) clamp(16px,2vw,28px)", marginTop: 8, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}
+          >
             <div className="footer-social-row" style={{ display: "flex", gap: 10 }}>
               {[
                 { icon: <Github size={16} />, href: "https://github.com/ManojKumarNamadi61", label: "GitHub" },
@@ -851,8 +926,8 @@ export function SharedFooter() {
               ))}
             </div>
             <p style={{ fontFamily: I, fontSize: 12, color: "var(--c-text-3)", margin: 0 }}>© {new Date().getFullYear()} Namadi Manoj Kumar. All rights reserved.</p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </Section>
       <style>{`
         @media(max-width:480px){

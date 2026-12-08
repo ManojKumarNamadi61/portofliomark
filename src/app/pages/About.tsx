@@ -4,12 +4,12 @@ import { NMKBand, ContactForm, SharedFooter } from "./Home";
 import { ActionButton } from "../components/ActionButton";
 
 import profileImg from "@/imports/HomePage/42827f7d40b6377532fe0a1ad710c187ed17b2d4.webp";
-import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.webp";
-import heroBgImg from "@/imports/HomePage/Hero-Background.webp";
 import resumePdf from "@/imports/NamadiManojKumar_Resume_2026.pdf.pdf";
 
 const I = "Urbanist,sans-serif";
 const U = "Urbanist,sans-serif";
+const EASE = [0.22, 1, 0.36, 1] as const;
+const VIEWPORT = { once: true, amount: 0.12 } as const;
 
 function Section({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
@@ -31,27 +31,37 @@ function Bio() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0", transition: "background 0.3s ease" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 12, padding: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 12, padding: 8, overflow: "hidden" }}
+        >
           {/* Page title strip */}
-          <div style={{ background: "var(--c-card)", borderRadius: 8, padding: "clamp(20px,2.5vw,28px)", marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.04, ease: EASE }}
+            style={{ background: "var(--c-card)", borderRadius: 8, padding: "clamp(20px,2.5vw,28px)", marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}
+          >
             <h1 style={{ fontFamily: U, fontWeight: 800, fontSize: "clamp(28px,4vw,48px)", color: "var(--c-text)", letterSpacing: "-0.04em", margin: 0, lineHeight: 1 }}>About</h1>
             <span style={{ fontFamily: U, fontSize: 12, fontWeight: 600, color: "var(--c-text-3)" }}>UI/UX Designer · Frontend Developer · Kakinada, India</span>
-          </div>
+          </motion.div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 8 }} className="bio-grid">
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.85 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
               style={{ background: "var(--c-card)", borderRadius: 12, overflow: "hidden", minHeight: "clamp(300px,40vw,560px)" }}
             >
               <img src={profileImg} alt="Namadi Manoj Kumar" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.85 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.7, delay: 0.14, ease: EASE }}
               style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(24px,3vw,48px)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 32 }}>
               <div>
                 <p style={{ fontFamily: I, fontWeight: 600, fontSize: 11, color: "var(--c-text-3)", margin: "0 0 16px", letterSpacing: "0.12em", textTransform: "uppercase" }}>Who I Am</p>
@@ -84,7 +94,7 @@ function Bio() {
               </div>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </Section>
       <style>{`
         .bio-grid{grid-template-columns:1fr 1.4fr}
@@ -99,7 +109,13 @@ function Stats() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}
+        >
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 }} className="about-stats">
             {[
               { n: "20+", label: "Projects Shipped", desc: "Across healthcare, legal, hospitality & SaaS" },
@@ -108,10 +124,10 @@ function Stats() {
             ].map((s, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 48 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.75, delay: i * 0.12 }}
+                initial={{ opacity: 0, y: 28, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={VIEWPORT}
+                transition={{ duration: 0.65, delay: i * 0.09, ease: EASE }}
                 style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(20px,2.5vw,32px)", display: "flex", flexDirection: "column", gap: 12 }}>
                 <span style={{ fontFamily: U, fontWeight: 700, fontSize: "clamp(36px,5vw,64px)", color: "var(--c-text)", letterSpacing: "-0.04em", lineHeight: 1 }}>{s.n}</span>
                 <div>
@@ -121,7 +137,7 @@ function Stats() {
               </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </Section>
       <style>{`@media(max-width:640px){.about-stats{grid-template-columns:1fr 1fr!important}} @media(max-width:380px){.about-stats{grid-template-columns:1fr!important}}`}</style>
     </section>
@@ -194,25 +210,37 @@ function Experience() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}
+        >
 
           {/* Header */}
-          <div style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(18px,2vw,28px)", marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
+            style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(18px,2vw,28px)", marginBottom: 8, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}
+          >
             <div>
               <p style={{ fontFamily: I, fontWeight: 600, fontSize: 11, color: "var(--c-text-3)", margin: "0 0 8px", letterSpacing: "0.12em", textTransform: "uppercase" }}>Career</p>
               <h2 style={{ fontFamily: U, fontWeight: 700, fontSize: "clamp(22px,3vw,40px)", color: "var(--c-text)", margin: 0, letterSpacing: "-0.03em" }}>Experience</h2>
             </div>
             <span style={{ fontFamily: I, fontSize: 12, color: "var(--c-text-3)", background: "var(--c-card2)", borderRadius: 32, padding: "6px 14px", border: "1px solid var(--c-border)" }}>4 roles · 3+ years</span>
-          </div>
+          </motion.div>
 
           {/* Cards */}
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             {EXP_DATA.map((e, i) => (
               <motion.div key={i}
-                initial={{ opacity: 0, y: 48 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.55, delay: i * 0.09 }}
+                viewport={VIEWPORT}
+                transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
                 className="exp-card-v2"
                 style={{
                   background: "var(--c-card)",
@@ -283,7 +311,7 @@ function Experience() {
             ))}
           </div>
 
-        </div>
+        </motion.div>
       </Section>
       <style>{`.exp-card-v2:hover { background: var(--c-card2) !important; }`}</style>
     </section>
@@ -295,17 +323,29 @@ function Education() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
-          <div style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(18px,2vw,28px)", marginBottom: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
+            style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(18px,2vw,28px)", marginBottom: 8 }}
+          >
             <p style={{ fontFamily: I, fontWeight: 600, fontSize: 11, color: "var(--c-text-3)", margin: "0 0 8px", letterSpacing: "0.12em", textTransform: "uppercase" }}>Academic</p>
             <h2 style={{ fontFamily: U, fontWeight: 600, fontSize: "clamp(22px,3vw,40px)", color: "var(--c-text)", margin: 0, letterSpacing: "-0.03em" }}>Education</h2>
-          </div>
+          </motion.div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }} className="edu-grid">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.6, delay: 0, ease: EASE }}
               style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(20px,2.5vw,32px)", display: "flex", flexDirection: "column", gap: 16 }}
             >
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
@@ -321,10 +361,10 @@ function Education() {
               </ul>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
               style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(20px,2.5vw,32px)", display: "flex", flexDirection: "column", gap: 16 }}
             >
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
@@ -340,7 +380,7 @@ function Education() {
               </ul>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </Section>
       <style>{`
         .edu-grid{grid-template-columns:1fr 1fr}
@@ -360,19 +400,31 @@ function Tools() {
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
       <Section>
-        <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
-          <div style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(18px,2vw,28px)", marginBottom: 8 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE }}
+          style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
+            style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(18px,2vw,28px)", marginBottom: 8 }}
+          >
             <p style={{ fontFamily: I, fontWeight: 600, fontSize: 11, color: "var(--c-text-3)", margin: "0 0 8px", letterSpacing: "0.12em", textTransform: "uppercase" }}>Stack</p>
             <h2 style={{ fontFamily: U, fontWeight: 600, fontSize: "clamp(22px,3vw,40px)", color: "var(--c-text)", margin: 0, letterSpacing: "-0.03em" }}>My Tools</h2>
-          </div>
+          </motion.div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 }} className="tools-grid">
             {groups.map((g, i) => (
               <motion.div
                 key={g.label}
-                initial={{ opacity: 0, y: 44 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.75, delay: i * 0.1 }}
+                viewport={VIEWPORT}
+                transition={{ duration: 0.65, delay: i * 0.09, ease: EASE }}
                 style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(20px,2.5vw,32px)", display: "flex", flexDirection: "column", gap: 20 }}>
                 <p style={{ fontFamily: I, fontWeight: 600, fontSize: 13, color: "var(--c-text)", margin: 0 }}>{g.label}</p>
                 <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
@@ -386,7 +438,7 @@ function Tools() {
               </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </Section>
       <style>{`@media(max-width:900px){.tools-grid{grid-template-columns:1fr 1fr!important}} @media(max-width:560px){.tools-grid{grid-template-columns:1fr!important}}`}</style>
     </section>
