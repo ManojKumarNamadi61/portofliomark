@@ -8,7 +8,6 @@ import heroBgImg from "@/imports/HomePage/Hero-Background.png";
 import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.png";
 import profileImg from "@/imports/HomePage/42827f7d40b6377532fe0a1ad710c187ed17b2d4.png";
 import footerBgImg from "@/imports/HomePage/28899a713fec39326949a674229d655f2012970c.png";
-import lumitechImg from "@/imports/HomePage/LumeTech.png";
 import glennsMedicalImg from "@/imports/HomePage/Glenns.png";
 import medibankImg from "@/imports/HomePage/Medibank.png";
 import hrmsImg from "@/imports/HomePage/HRMS.png";
@@ -268,7 +267,7 @@ interface FeaturedProject {
 }
 
 const FEATURED: FeaturedProject[] = [
-  { title: "Lumitech — Company Website", cat: "Web Design", year: "2025", desc: "A modern corporate website designed for Lumitech, presenting the company, its story, capabilities, and offerings through structured Home and About experiences with a complete design system.", tags: ["Corporate", "UI/UX", "Design System", "Website"], img: lumitechImg, link: "https://www.figma.com/design/U7Xh6xKAuXwy28VZgLvMQ3/LumeTech-%E2%80%93-UI-UX-Assessment--Home---About-?node-id=0-1&t=GKrrCAQFpajNsENC-1&utm_source=chatgpt.com" },
+  { title: "Fleet Agent – Mobile Application", cat: "Mobile App", year: "2026", desc: "A mobile-first fleet and transport management application designed to simplify daily logistics operations. GTA brings dispatch management, fleet owner and customer records, product and destination management, Bilti documentation, and notifications into one organised platform. Designed to make complex transportation workflows easier to manage through a clean, intuitive mobile experience.", tags: ["Mobile Application", "UI/UX Design", "Fleet Management", "Transportation & Logistics", "Design System"], img: "/assets/aistudio/Fleet_Agent_Logistics_Dashboard_56b7b385.png", link: "https://www.figma.com/design/i01kYhuYTCxM3URfC1ucNE/Fleet-Mobile-application--GTA-?node-id=0-1&t=fa8xcYGTfzgilWcw-1" },
   { title: "Glenns Medical — Hospital Management System", cat: "Web App", year: "2025", desc: "A complete hospital management system with role-based Admin and Doctor portals covering patient management, appointments, consultations, prescriptions, billing, medical records, lab coordination, and hospital operations.", tags: ["Healthcare", "HMS", "React", "Dashboard"], img: glennsMedicalImg, link: "https://glennsmedical.figma.site/?utm_source=chatgpt.com" },
   { title: "Medibank — Healthcare Mobile App", cat: "Mobile App", year: "2025", desc: "India’s first health identity infrastructure concept, designed to keep a complete medical history secure, portable, and accessible through one connected healthcare experience.", tags: ["Healthcare", "Mobile App", "Health Identity", "UI/UX"], img: medibankImg, link: "https://www.figma.com/design/TZBmwlxI5ACTzTy3jCbieP/Medibanks-Assignment?node-id=281-4038&t=92PfMSmdyOMT7Ar0-1&utm_source=chatgpt.com" },
   { title: "HRMS — Human Resource Management System", cat: "Web App", year: "2024", desc: "A comprehensive HR management platform that brings employee operations into one system, covering employee records, attendance, leave, payroll, performance, and analytics.", tags: ["HR", "SaaS", "React", "Dashboard"], img: hrmsImg, link: "https://hrms14.vercel.app/?utm_source=chatgpt.com" },
