@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { X, Sun, Moon } from "lucide-react";
 import { usePage } from "../PageContext";
 import { useTheme } from "../ThemeContext";
-import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.png";
+import { ActionButton } from "./ActionButton";
+import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.webp";
 
 const NAV_ITEMS: { label: string; page: "home" | "works" | "about" }[] = [
   { label: "Works", page: "works" },
@@ -73,10 +74,6 @@ export function Navbar() {
   const navActiveItemBg = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)";
   const navIconHoverBg = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)";
   const navDivider = isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)";
-  const ctaBg = isDark ? "#fff" : "#0f0f0f";
-  const ctaText = isDark ? "#0a0a0a" : "#fff";
-  const ctaArrowBg = isDark ? "#111" : "#fff";
-  const ctaArrowStroke = isDark ? "#fff" : "#0f0f0f";
   const dropdownBg = isDark ? "#161616" : "#ffffff";
   const dropdownBorder = isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.08)";
   const dropdownSocialBg = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.05)";
@@ -110,7 +107,7 @@ export function Navbar() {
         >
           {/* Logo */}
           <button onClick={() => go("home")} style={{ display: "flex", alignItems: "center", flexShrink: 0, padding: "4px 0" }} aria-label="Home">
-            <img src={nmkLogoImg} alt="NMK" style={{ height: 28, objectFit: "contain", filter: isDark ? "none" : "invert(1)" }} />
+            <img src={nmkLogoImg} alt="NMK" decoding="async" style={{ height: 28, objectFit: "contain", filter: isDark ? "none" : "invert(1)" }} />
           </button>
 
           {/* Desktop: nav links + socials + toggle + CTA */}
@@ -135,7 +132,7 @@ export function Navbar() {
             {/* Social icons */}
             {SOCIALS.map(s => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-                style={{ width: 34, height: 34, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", color: navIcon, transition: "all 0.2s", flexShrink: 0 }}
+                style={{ width: 36, height: 36, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", color: navIcon, transition: "all 0.2s", flexShrink: 0 }}
                 onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = navText; (e.currentTarget as HTMLAnchorElement).style.background = navIconHoverBg; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = navIcon; (e.currentTarget as HTMLAnchorElement).style.background = "transparent"; }}
                 className="nav-social"
@@ -147,7 +144,7 @@ export function Navbar() {
 
             {/* Theme toggle */}
             <button onClick={toggle} aria-label="Toggle theme"
-              style={{ width: 34, height: 34, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", color: navIcon, transition: "all 0.2s", flexShrink: 0 }}
+              style={{ width: 36, height: 36, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", color: navIcon, transition: "all 0.2s", flexShrink: 0 }}
               onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = navText; (e.currentTarget as HTMLButtonElement).style.background = navIconHoverBg; }}
               onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = navIcon; (e.currentTarget as HTMLButtonElement).style.background = "transparent"; }}
             >
@@ -155,25 +152,15 @@ export function Navbar() {
             </button>
 
             {/* CTA */}
-            <button onClick={() => go("about")}
-              className="nav-cta-btn"
-              style={{ display: "flex", alignItems: "center", gap: 8, background: ctaBg, borderRadius: 8, padding: "8px 8px 8px 16px", cursor: "pointer", transition: "opacity 0.2s, background 0.3s", flexShrink: 0 }}
-              onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
-              onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
-            >
-              <span style={{ fontFamily: I, fontSize: 14, fontWeight: 500, color: ctaText, whiteSpace: "nowrap" }}>{"Let's Talk"}</span>
-              <div className="cta-arrow" style={{ width: 30, height: 30, borderRadius: 10, background: ctaArrowBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
-                  <path d="M4.17 10h11.67M10 4.17L15.83 10 10 15.83" stroke={ctaArrowStroke} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-            </button>
+            <ActionButton label="Let's Talk" onClick={() => go("about")} hideArrowOnTiny />
           </div>
 
           {/* Mobile: theme toggle + hamburger */}
           <div style={{ display: "none", alignItems: "center", gap: 4 }} className="nav-mobile-right">
             <button onClick={toggle} aria-label="Toggle theme"
               style={{ width: 36, height: 36, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", color: navIcon, transition: "all 0.2s" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = navText; (e.currentTarget as HTMLButtonElement).style.background = navIconHoverBg; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = navIcon; (e.currentTarget as HTMLButtonElement).style.background = "transparent"; }}
             >
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -218,14 +205,7 @@ export function Navbar() {
               ))}
             </div>
             <div style={{ padding: "16px 24px" }}>
-              <button onClick={() => go("about")}
-                style={{ width: "100%", padding: "14px 20px", borderRadius: 8, background: ctaBg, fontFamily: I, fontSize: 15, fontWeight: 500, color: ctaText, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
-              >
-                {"Let's Talk"}
-                <div style={{ width: 28, height: 28, borderRadius: 10, background: ctaArrowBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M4.17 10h11.67M10 4.17L15.83 10 10 15.83" stroke={ctaArrowStroke} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </div>
-              </button>
+              <ActionButton label="Let's Talk" onClick={() => go("about")} fullWidth style={{ justifyContent: "center" }} />
             </div>
           </motion.div>
         )}
@@ -234,11 +214,7 @@ export function Navbar() {
       <style>{`
         @media(max-width:860px){.nav-social{display:none!important}.nav-divider{display:none!important}}
         @media(max-width:600px){.nav-right{display:none!important}.nav-mobile-right{display:flex!important}}
-        @media(max-width:380px){.cta-arrow{display:none!important}}
-        .nav-cta-btn{border-radius:8px!important}
-        @media(max-width:1280px){.nav-cta-btn{border-radius:6px!important}}
-        @media(max-width:768px){.nav-cta-btn{border-radius:4px!important}}
-        @media(max-width:480px){.nav-cta-btn{border-radius:2px!important}}
+        @media(max-width:380px){.action-btn-arrow.hide-tiny{display:none!important}}
       `}</style>
     </div>
   );

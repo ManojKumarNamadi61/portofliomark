@@ -1,26 +1,28 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence, useInView } from "motion/react";
 import { NMKBand, ContactForm, SharedFooter } from "./Home";
-import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.png";
-import lumeTechImg from "@/imports/Works/LumeTech.png";
-import glennsImg from "@/imports/Works/Glenns.png";
-import medibankImg from "@/imports/Works/Medibank.png";
-import hrmsImg from "@/imports/Works/HRMS.png";
-import driverOnHireImg from "@/imports/Works/Driver-on-Hire.png";
-import prayerConnectImg from "@/imports/Works/Prayerconnect.png";
-import driver33Img from "@/imports/Works/33 Drivers.png";
-import kuber33Img from "@/imports/Works/33kuber.png";
-import landingPagesImg from "@/imports/Works/20+ Landing Pages.png";
-import mobileAppsImg from "@/imports/Works/4-Mobile Applications.png";
-import coldtruckImg from "@/imports/Works/coldtruck.png";
-import mediniImg from "@/imports/Works/Medini.jpeg";
-import doctorsNearbyImg from "@/imports/Works/Doctors Nearby.png";
-import mentorLoopImg from "@/imports/Works/Mentorlooop.png";
-import greatOutdoorsImg from "@/imports/Works/The Great Outdoors.jpeg";
-import mobileDesignsImg from "@/imports/Works/Mobile Designs.png";
-import dashboardImg from "@/imports/Works/Dashboard.jpg";
-import animationImg from "@/imports/Works/Animation.png";
-import loginPageDesignImg from "@/imports/Works/Login Page Design.png";
+import { ActionButton } from "../components/ActionButton";
+import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.webp";
+import lumeTechImg from "@/imports/Works/LumeTech.webp";
+import glennsImg from "@/imports/Works/Glenns.webp";
+import medibankImg from "@/imports/Works/Medibank.webp";
+import hrmsImg from "@/imports/Works/HRMS.webp";
+import driverOnHireImg from "@/imports/Works/Driver-on-Hire.webp";
+import prayerConnectImg from "@/imports/Works/Prayerconnect.webp";
+import driver33Img from "@/imports/Works/33 Drivers.webp";
+import kuber33Img from "@/imports/Works/33kuber.webp";
+import landingPagesImg from "@/imports/Works/20+ Landing Pages.webp";
+import mobileAppsImg from "@/imports/Works/4-Mobile Applications.webp";
+import coldtruckImg from "@/imports/Works/coldtruck.webp";
+import mediniImg from "@/imports/Works/Medini.webp";
+import doctorsNearbyImg from "@/imports/Works/Doctors Nearby.webp";
+import mentorLoopImg from "@/imports/Works/Mentorlooop.webp";
+import greatOutdoorsImg from "@/imports/Works/The Great Outdoors.webp";
+import mobileDesignsImg from "@/imports/Works/Mobile Designs.webp";
+import dashboardImg from "@/imports/Works/Dashboard.webp";
+import animationImg from "@/imports/Works/Animation.webp";
+import loginPageDesignImg from "@/imports/Works/Login Page Design.webp";
 
 void nmkLogoImg;
 
@@ -43,7 +45,7 @@ interface Project {
 }
 
 const PROJECTS: Project[] = [
-  { title: "Fleet Agent – Mobile Application", category: "Pure Designs", categories: ["Pure Designs"], year: "2026", desc: "A mobile-first fleet and transport management application designed to simplify daily logistics operations. GTA brings dispatch management, fleet owner and customer records, product and destination management, Bilti documentation, and notifications into one organised platform. Designed to make complex transportation workflows easier to manage through a clean, intuitive mobile experience.", tags: ["Mobile Application", "UI/UX Design", "Fleet Management", "Transportation & Logistics", "Design System"], accent: "#22c55e", img: "/assets/aistudio/Fleet_Agent_Logistics_Dashboard_56b7b385.png", link: "https://www.figma.com/design/i01kYhuYTCxM3URfC1ucNE/Fleet-Mobile-application--GTA-?node-id=0-1&t=fa8xcYGTfzgilWcw-1" },
+  { title: "Fleet Agent – Mobile Application", category: "Pure Designs", categories: ["Pure Designs"], year: "2026", desc: "A mobile-first fleet and transport management application designed to simplify daily logistics operations. GTA brings dispatch management, fleet owner and customer records, product and destination management, Bilti documentation, and notifications into one organised platform. Designed to make complex transportation workflows easier to manage through a clean, intuitive mobile experience.", tags: ["Mobile Application", "UI/UX Design", "Fleet Management", "Transportation & Logistics", "Design System"], accent: "#22c55e", img: "/assets/aistudio/Fleet_Agent_Logistics_Dashboard_56b7b385.webp", link: "https://www.figma.com/design/i01kYhuYTCxM3URfC1ucNE/Fleet-Mobile-application--GTA-?node-id=0-1&t=fa8xcYGTfzgilWcw-1" },
   { title: "Lumetech", category: "Pure Designs", categories: ["Pure Designs"], year: "2025", desc: "A modern corporate website presenting the company, capabilities, and offerings through a structured Home and About experience with a complete design system.", tags: ["Corporate", "UI/UX", "Website", "Design System"], accent: "#6ee7b7", img: lumeTechImg, link: "https://www.figma.com/design/U7Xh6xKAuXwy28VZgLvMQ3/LumeTech-%E2%80%93-UI-UX-Assessment--Home---About-?node-id=0-1&t=GKrrCAQFpajNsENC-1&utm_source=chatgpt.com" },
   { title: "Glenns Medical", category: "Live Projects", categories: ["Live Projects"], year: "2025", desc: "Role-based hospital management system with Admin and Doctor portals covering patient care, appointments, billing, records, and hospital operations.", tags: ["React", "Figma", "Dashboard", "Healthcare"], accent: "#6ee7b7", img: glennsImg, link: "https://glennsmedical.figma.site/?utm_source=chatgpt.com" },
   { title: "Medibank", category: "Pure Designs", categories: ["Pure Designs"], year: "2025", desc: "Healthcare mobile concept focused on secure, portable medical history and a connected identity-driven experience.", tags: ["Mobile", "UI/UX", "Healthcare", "Figma"], accent: "#6ee7b7", img: medibankImg, link: "https://www.figma.com/design/TZBmwlxI5ACTzTy3jCbieP/Medibanks-Assignment?node-id=281-4038&t=92PfMSmdyOMT7Ar0-1&utm_source=chatgpt.com" },
@@ -97,90 +99,116 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 }
 
 /* ── Project Detail Modal ─────────────────────────────── */
-function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
-      onClick={onClose}
-      style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.92)", backdropFilter: "blur(24px)", zIndex: 2000, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px,3vw,40px)" }}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 48, scale: 0.93 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 24, scale: 0.96 }}
-        transition={{ duration: 0.42 }}
-        onClick={e => e.stopPropagation()}
-        style={{ background: "var(--c-card)", borderRadius: 24, overflow: "hidden", width: "100%", maxWidth: 960, maxHeight: "94vh", display: "flex", flexDirection: "column", boxShadow: "0 80px 200px rgba(0,0,0,0.98), 0 0 0 1px rgba(255,255,255,0.07)" }}
-      >
-        {/* Image */}
-        <div style={{ position: "relative", flexShrink: 0 }}>
-          {project.img
-            ? <img src={project.img} alt={project.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
-            : <div style={{ width: "100%", aspectRatio: "16/9", background: `linear-gradient(135deg, #111 0%, #1c1c2e 60%, #0d1117 100%)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <span style={{ fontFamily: "Urbanist,sans-serif", fontSize: "clamp(14px,2vw,22px)", fontWeight: 700, color: "rgba(255,255,255,0.12)", letterSpacing: "0.05em", textTransform: "uppercase", textAlign: "center", padding: "0 32px" }}>{project.title}</span>
-              </div>
-          }
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, #111 0%, rgba(17,17,17,0.3) 50%, transparent 100%)" }} />
+function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
+  useEffect(() => {
+    if (!project) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+    const prevBodyOverscroll = document.body.style.overscrollBehavior;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overscrollBehavior = "none";
+    document.body.style.overscrollBehavior = "none";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overscrollBehavior = prevHtmlOverscroll;
+      document.body.style.overscrollBehavior = prevBodyOverscroll;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [project, onClose]);
 
-          {/* Close btn */}
-          <button onClick={onClose}
-            style={{ position: "absolute", top: 16, right: 16, width: 40, height: 40, borderRadius: 12, background: "var(--c-card2)", backdropFilter: "blur(12px)", border: "1px solid var(--c-border-strong)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "all 0.2s" }}
-            onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.15)"; e.currentTarget.style.transform = "scale(1.08)"; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "var(--c-card2)"; e.currentTarget.style.transform = "scale(1)"; }}
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          key="works-project-modal"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          onClick={onClose}
+          style={{ position: "fixed", inset: 0, height: "100dvh", background: "rgba(0,0,0,0.92)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", zIndex: 2000, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px,3vw,40px)", overscrollBehavior: "contain" }}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 48, scale: 0.93 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.96 }}
+            transition={{ duration: 0.42 }}
+            onClick={e => e.stopPropagation()}
+            style={{ background: "var(--c-card)", borderRadius: 24, overflow: "hidden", width: "100%", maxWidth: 960, maxHeight: "94dvh", display: "flex", flexDirection: "column", boxShadow: "0 80px 200px rgba(0,0,0,0.98), 0 0 0 1px rgba(255,255,255,0.07)" }}
           >
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M15 5L5 15M5 5l10 10" stroke="var(--c-text)" strokeWidth="1.8" strokeLinecap="round" /></svg>
-          </button>
+            {/* Image */}
+            <div style={{ position: "relative", flexShrink: 0 }}>
+              {project.img
+                ? <img src={project.img} alt={project.title} decoding="async" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
+                : <div style={{ width: "100%", aspectRatio: "16/9", background: `linear-gradient(135deg, #111 0%, #1c1c2e 60%, #0d1117 100%)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <span style={{ fontFamily: "Urbanist,sans-serif", fontSize: "clamp(14px,2vw,22px)", fontWeight: 700, color: "rgba(255,255,255,0.12)", letterSpacing: "0.05em", textTransform: "uppercase", textAlign: "center", padding: "0 32px" }}>{project.title}</span>
+                  </div>
+              }
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, #111 0%, rgba(17,17,17,0.3) 50%, transparent 100%)" }} />
 
-          {/* Accent line */}
-          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, ${project.accent}, transparent)` }} />
-
-          {/* Title overlay */}
-          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "clamp(16px,2.5vw,32px)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
-              <span style={{ fontFamily: F, fontSize: 10, fontWeight: 700, color: project.accent, letterSpacing: "0.12em", textTransform: "uppercase" }}>{project.category}</span>
-              <span style={{ color: "var(--c-text-3)" }}>·</span>
-              <span style={{ fontFamily: F, fontSize: 10, fontWeight: 600, color: "var(--c-text-3)", letterSpacing: "0.08em" }}>{project.year}</span>
-            </div>
-            <h2 style={{ fontFamily: F, fontWeight: 800, fontSize: "clamp(20px,3.5vw,42px)", color: "var(--c-text)", margin: 0, letterSpacing: "-0.035em", lineHeight: 1.1 }}>{project.title}</h2>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div style={{ padding: "clamp(20px,3vw,40px)", display: "flex", flexDirection: "column", gap: 24, overflowY: "auto" }}>
-          <p style={{ fontFamily: F, fontSize: "clamp(14px,1.2vw,17px)", color: "var(--c-text-2)", margin: 0, lineHeight: 1.85 }}>{project.desc}</p>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            {project.tags.map(t => (
-              <span key={t} style={{ fontFamily: F, fontSize: 12, fontWeight: 600, color: "var(--c-tag-text)", background: "var(--c-tag-bg)", borderRadius: 8, padding: "6px 14px", border: "1px solid var(--c-border)", letterSpacing: "0.02em" }}>{t}</span>
-            ))}
-          </div>
-          {/* View Project button */}
-          <div style={{ display: "flex", gap: 10, paddingTop: 4, borderTop: "1px solid var(--c-border)", marginTop: 4 }}>
-            {project.link && (
-              <a href={project.link} target="_blank" rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "var(--c-btn-primary-bg)", borderRadius: 8, padding: "11px 11px 11px 20px", textDecoration: "none", transition: "opacity 0.2s", flexShrink: 0 }}
-                onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
-                onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
+              {/* Close btn */}
+              <button onClick={onClose} aria-label="Close popup"
+                style={{ position: "absolute", top: 16, right: 16, width: 38, height: 38, borderRadius: 8, background: "rgba(0,0,0,0.55)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "background 0.2s" }}
+                onMouseEnter={e => (e.currentTarget.style.background = "rgba(255,255,255,0.15)")}
+                onMouseLeave={e => (e.currentTarget.style.background = "rgba(0,0,0,0.55)")}
               >
-                <span style={{ fontFamily: F, fontSize: 14, fontWeight: 700, color: "var(--c-btn-primary-text)", whiteSpace: "nowrap" }}>View Project</span>
-                <div style={{ width: 30, height: 30, borderRadius: 6, background: "var(--c-btn-primary-arrow-bg)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M10 5l5 5-5 5" stroke="var(--c-btn-primary-arrow-stroke)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M15 5L5 15" stroke="none" /></svg>
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M15 5L5 15M5 5l10 10" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /></svg>
+              </button>
+
+              {/* Accent line */}
+              <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, ${project.accent}, transparent)` }} />
+
+              {/* Title overlay */}
+              <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "clamp(16px,2.5vw,32px)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
+                  <span style={{ fontFamily: F, fontSize: 10, fontWeight: 700, color: project.accent, letterSpacing: "0.12em", textTransform: "uppercase" }}>{project.category}</span>
+                  <span style={{ color: "rgba(255,255,255,0.35)" }}>·</span>
+                  <span style={{ fontFamily: F, fontSize: 10, fontWeight: 600, color: "rgba(255,255,255,0.6)", letterSpacing: "0.08em" }}>{project.year}</span>
                 </div>
-              </a>
-            )}
-            <button onClick={onClose}
-              style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--c-subtle)", border: "1px solid var(--c-border-strong)", borderRadius: 8, padding: "11px 20px", cursor: "pointer", transition: "background 0.2s" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "var(--c-card2)")}
-              onMouseLeave={e => (e.currentTarget.style.background = "var(--c-subtle)")}
-            >
-              <span style={{ fontFamily: F, fontSize: 14, fontWeight: 600, color: "var(--c-text-2)" }}>Close</span>
-            </button>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
+                <h2 style={{ fontFamily: F, fontWeight: 800, fontSize: "clamp(20px,3.5vw,42px)", color: "#ffffff", margin: 0, letterSpacing: "-0.035em", lineHeight: 1.1 }}>{project.title}</h2>
+              </div>
+            </div>
+
+            {/* Body */}
+            <div style={{ padding: "clamp(20px,3vw,40px)", display: "flex", flexDirection: "column", gap: 24, overflowY: "auto", overscrollBehavior: "contain" }}>
+              <p style={{ fontFamily: F, fontSize: "clamp(14px,1.2vw,17px)", color: "var(--c-text-2)", margin: 0, lineHeight: 1.85 }}>{project.desc}</p>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {project.tags.map(t => (
+                  <span key={t} style={{ fontFamily: F, fontSize: 12, fontWeight: 600, color: "var(--c-tag-text)", background: "var(--c-tag-bg)", borderRadius: 8, padding: "6px 14px", border: "1px solid var(--c-border)", letterSpacing: "0.02em" }}>{t}</span>
+                ))}
+              </div>
+              {/* View Project button */}
+              <div style={{ display: "flex", gap: 10, paddingTop: 12, borderTop: "1px solid var(--c-border)", marginTop: 4, flexWrap: "wrap" }}>
+                {project.link && (
+                  <ActionButton
+                    label="View Project"
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                )}
+                <ActionButton
+                  label="Close"
+                  variant="secondary"
+                  showArrow={false}
+                  onClick={onClose}
+                />
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
   );
 }
 
@@ -202,7 +230,7 @@ function ProjectCard({ project, index, onClick }: { project: Project; index: num
       {/* Image */}
       <div className="card-img-wrap" style={{ width: "100%", aspectRatio: "4/3", overflow: "hidden", position: "relative" }}>
         {project.img
-          ? <img src={project.img} alt={project.title} className="card-img" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s cubic-bezier(0.22,1,0.36,1)" }} />
+          ? <img src={project.img} alt={project.title} loading={index < 4 ? "eager" : "lazy"} decoding="async" className="card-img" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s cubic-bezier(0.22,1,0.36,1)" }} />
           : <div className="card-img" style={{ width: "100%", height: "100%", background: `linear-gradient(135deg, #141414 0%, #1c1c28 100%)`, display: "flex", alignItems: "center", justifyContent: "center", transition: "transform 0.6s cubic-bezier(0.22,1,0.36,1)" }}>
               <span style={{ fontFamily: "Urbanist,sans-serif", fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,0.1)", letterSpacing: "0.08em", textTransform: "uppercase", textAlign: "center", padding: "0 12px" }}>{project.title}</span>
             </div>
@@ -253,11 +281,7 @@ export function Works() {
 
   return (
     <div style={{ paddingTop: 84, background: "var(--c-bg)", minHeight: "100vh", transition: "background 0.3s ease" }}>
-      <AnimatePresence>
-        {selectedProject && (
-          <ProjectModal key="modal" project={selectedProject} onClose={() => setSelectedProject(null)} />
-        )}
-      </AnimatePresence>
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
 
       <style>{`
         /* Card hover effects */

@@ -1,19 +1,21 @@
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { Github, Linkedin, Instagram, Dribbble } from "lucide-react";
 import { usePage } from "../PageContext";
 import { useTheme } from "../ThemeContext";
+import { ActionButton } from "../components/ActionButton";
 
-import heroBgImg from "@/imports/HomePage/Hero-Background.png";
-import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.png";
-import profileImg from "@/imports/HomePage/42827f7d40b6377532fe0a1ad710c187ed17b2d4.png";
-import footerBgImg from "@/imports/HomePage/28899a713fec39326949a674229d655f2012970c.png";
-import glennsMedicalImg from "@/imports/HomePage/Glenns.png";
-import medibankImg from "@/imports/HomePage/Medibank.png";
-import hrmsImg from "@/imports/HomePage/HRMS.png";
-import driverOnHireImg from "@/imports/HomePage/Driver-on-Hire.png";
-import mediniImg from "@/imports/HomePage/medini.jpeg";
-import hadImg from "@/imports/HomePage/Had.png";
+import heroBgImg from "@/imports/HomePage/Hero-Background.webp";
+import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.webp";
+import profileImg from "@/imports/HomePage/42827f7d40b6377532fe0a1ad710c187ed17b2d4.webp";
+import footerBgImg from "@/imports/HomePage/28899a713fec39326949a674229d655f2012970c.webp";
+import glennsMedicalImg from "@/imports/HomePage/Glenns.webp";
+import medibankImg from "@/imports/HomePage/Medibank.webp";
+import hrmsImg from "@/imports/HomePage/HRMS.webp";
+import driverOnHireImg from "@/imports/HomePage/Driver-on-Hire.webp";
+import mediniImg from "@/imports/HomePage/medini.webp";
+import hadImg from "@/imports/HomePage/Had.webp";
 import resumePdf from "@/imports/NamadiManojKumar_Resume_2026.pdf.pdf";
 
 const I = "Urbanist,sans-serif";
@@ -30,41 +32,7 @@ function Section({ children, style }: { children: React.ReactNode; style?: React
 }
 
 function PillBtn({ label, dark = false, onClick }: { label: string; dark?: boolean; onClick?: () => void }) {
-  return (
-    <>
-      <button onClick={onClick}
-        className="pill-btn"
-        style={{ display: "inline-flex", alignItems: "center", gap: 6, background: dark ? "var(--c-pill-dark-bg)" : "var(--c-btn-primary-bg)", borderRadius: 8, padding: "8px 8px 8px 16px", cursor: "pointer", transition: "opacity 0.2s", flexShrink: 0, border: dark ? "1px solid var(--c-pill-dark-border)" : "none" }}
-        onMouseEnter={e => (e.currentTarget.style.opacity = "0.82")}
-        onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
-      >
-        <span className="pill-btn-label" style={{ fontFamily: I, fontSize: 14, fontWeight: 500, color: dark ? "var(--c-text)" : "var(--c-btn-primary-text)", whiteSpace: "nowrap" }}>{label}</span>
-        <div className="pill-btn-arrow" style={{ width: 30, height: 30, borderRadius: 8, background: dark ? "var(--c-subtle)" : "var(--c-btn-primary-arrow-bg)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-          <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
-            <path d="M4.17 10h11.67M10 4.17L15.83 10 10 15.83" stroke={dark ? "var(--c-btn-ghost-arrow-stroke)" : "var(--c-btn-primary-arrow-stroke)"} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      </button>
-      <style>{`
-        .pill-btn{border-radius:8px!important}
-        .pill-btn-arrow{border-radius:6px!important}
-        @media(max-width:1280px){
-          .pill-btn{border-radius:6px!important}
-          .pill-btn-arrow{border-radius:5px!important}
-        }
-        @media(max-width:768px){
-          .pill-btn{padding:6px 6px 6px 12px!important;gap:5px!important;border-radius:4px!important}
-          .pill-btn-label{font-size:12px!important}
-          .pill-btn-arrow{width:24px!important;height:24px!important;border-radius:3px!important}
-        }
-        @media(max-width:480px){
-          .pill-btn{padding:5px 5px 5px 10px!important;border-radius:2px!important}
-          .pill-btn-label{font-size:11px!important}
-          .pill-btn-arrow{width:20px!important;height:20px!important;border-radius:2px!important}
-        }
-      `}</style>
-    </>
-  );
+  return <ActionButton label={label} variant={dark ? "secondary" : "primary"} onClick={onClick} />;
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -102,7 +70,7 @@ function Hero() {
         }}>
           {/* Background image — right half only */}
           <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-            <img src={heroBgImg} alt="" aria-hidden style={{
+            <img src={heroBgImg} alt="" aria-hidden {...({ fetchpriority: "high" } as Record<string, string>)} decoding="async" style={{
               position: "absolute", inset: 0, width: "100%", height: "100%",
               objectFit: "cover", objectPosition: "center top",
             }} />
@@ -240,7 +208,7 @@ function AboutSnippet() {
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div style={{ flex: 1, background: "var(--c-card)", borderRadius: 12, overflow: "hidden", minHeight: "clamp(220px,28vw,360px)" }}>
-                <img src={profileImg} alt="Namadi Manoj Kumar" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
+                <img src={profileImg} alt="Namadi Manoj Kumar" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
               </div>
               <div style={{ background: "var(--c-card)", borderRadius: 12, padding: "16px 20px", display: "flex", gap: 8, flexWrap: "wrap" }}>
                 {["UI/UX Design", "React", "Figma", "Next.js"].map(tag => (
@@ -267,7 +235,7 @@ interface FeaturedProject {
 }
 
 const FEATURED: FeaturedProject[] = [
-  { title: "Fleet Agent – Mobile Application", cat: "Mobile App", year: "2026", desc: "A mobile-first fleet and transport management application designed to simplify daily logistics operations. GTA brings dispatch management, fleet owner and customer records, product and destination management, Bilti documentation, and notifications into one organised platform. Designed to make complex transportation workflows easier to manage through a clean, intuitive mobile experience.", tags: ["Mobile Application", "UI/UX Design", "Fleet Management", "Transportation & Logistics", "Design System"], img: "/assets/aistudio/Fleet_Agent_Logistics_Dashboard_56b7b385.png", link: "https://www.figma.com/design/i01kYhuYTCxM3URfC1ucNE/Fleet-Mobile-application--GTA-?node-id=0-1&t=fa8xcYGTfzgilWcw-1" },
+  { title: "Fleet Agent – Mobile Application", cat: "Mobile App", year: "2026", desc: "A mobile-first fleet and transport management application designed to simplify daily logistics operations. GTA brings dispatch management, fleet owner and customer records, product and destination management, Bilti documentation, and notifications into one organised platform. Designed to make complex transportation workflows easier to manage through a clean, intuitive mobile experience.", tags: ["Mobile Application", "UI/UX Design", "Fleet Management", "Transportation & Logistics", "Design System"], img: "/assets/aistudio/Fleet_Agent_Logistics_Dashboard_56b7b385.webp", link: "https://www.figma.com/design/i01kYhuYTCxM3URfC1ucNE/Fleet-Mobile-application--GTA-?node-id=0-1&t=fa8xcYGTfzgilWcw-1" },
   { title: "Glenns Medical — Hospital Management System", cat: "Web App", year: "2025", desc: "A complete hospital management system with role-based Admin and Doctor portals covering patient management, appointments, consultations, prescriptions, billing, medical records, lab coordination, and hospital operations.", tags: ["Healthcare", "HMS", "React", "Dashboard"], img: glennsMedicalImg, link: "https://glennsmedical.figma.site/?utm_source=chatgpt.com" },
   { title: "Medibank — Healthcare Mobile App", cat: "Mobile App", year: "2025", desc: "India’s first health identity infrastructure concept, designed to keep a complete medical history secure, portable, and accessible through one connected healthcare experience.", tags: ["Healthcare", "Mobile App", "Health Identity", "UI/UX"], img: medibankImg, link: "https://www.figma.com/design/TZBmwlxI5ACTzTy3jCbieP/Medibanks-Assignment?node-id=281-4038&t=92PfMSmdyOMT7Ar0-1&utm_source=chatgpt.com" },
   { title: "HRMS — Human Resource Management System", cat: "Web App", year: "2024", desc: "A comprehensive HR management platform that brings employee operations into one system, covering employee records, attendance, leave, payroll, performance, and analytics.", tags: ["HR", "SaaS", "React", "Dashboard"], img: hrmsImg, link: "https://hrms14.vercel.app/?utm_source=chatgpt.com" },
@@ -275,77 +243,103 @@ const FEATURED: FeaturedProject[] = [
   { title: "Medini — Farmstay Booking Platform", cat: "Web App", year: "2025", desc: "A warm digital experience for Medini Farm near Kaziranga, combining handcrafted stays, Assamese farm-to-fork cuisine, wildlife safaris, cultural experiences, and the living traditions of Assam.", tags: ["Hospitality", "Booking", "Culture", "Web Design"], img: mediniImg, link: "https://www.medini.farm/?utm_source=chatgpt.com" },
 ];
 
-function ProjectPopup({ project, onClose }: { project: FeaturedProject; onClose: () => void }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      transition={{ duration: 0.22 }}
-      onClick={onClose}
-      style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", backdropFilter: "blur(16px)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px,3vw,40px)" }}
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 36, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.97 }}
-        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-        onClick={e => e.stopPropagation()}
-        style={{ background: "var(--c-surface)", borderRadius: 20, overflow: "hidden", width: "100%", maxWidth: 900, maxHeight: "92vh", display: "flex", flexDirection: "column", boxShadow: "0 60px 150px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.05)" }}
-      >
-        <div style={{ position: "relative", flexShrink: 0 }}>
-          {project.img
-            ? <img src={project.img} alt={project.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
-            : <div style={{ width: "100%", aspectRatio: "16/9", background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <span style={{ fontFamily: "Urbanist,sans-serif", fontSize: "clamp(14px,2vw,22px)", fontWeight: 700, color: "rgba(255,255,255,0.15)", letterSpacing: "0.05em", textTransform: "uppercase", textAlign: "center", padding: "0 24px" }}>{project.title}</span>
-              </div>
-          }
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(17,17,17,1) 0%, rgba(17,17,17,0.3) 50%, transparent 100%)" }} />
-          <button onClick={onClose}
-            style={{ position: "absolute", top: 16, right: 16, width: 38, height: 38, borderRadius: 8, background: "rgba(0,0,0,0.55)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "background 0.2s" }}
-            onMouseEnter={e => (e.currentTarget.style.background = "rgba(255,255,255,0.15)")}
-            onMouseLeave={e => (e.currentTarget.style.background = "rgba(0,0,0,0.55)")}
+function ProjectPopup({ project, onClose }: { project: FeaturedProject | null; onClose: () => void }) {
+  useEffect(() => {
+    if (!project) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+    const prevBodyOverscroll = document.body.style.overscrollBehavior;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overscrollBehavior = "none";
+    document.body.style.overscrollBehavior = "none";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overscrollBehavior = prevHtmlOverscroll;
+      document.body.style.overscrollBehavior = prevBodyOverscroll;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [project, onClose]);
+
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          key="home-project-modal"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          onClick={onClose}
+          style={{ position: "fixed", inset: 0, height: "100dvh", background: "rgba(0,0,0,0.85)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", zIndex: 2000, display: "flex", alignItems: "center", justifyContent: "center", padding: "clamp(12px,3vw,40px)", overscrollBehavior: "contain" }}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 36, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.97 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            onClick={e => e.stopPropagation()}
+            style={{ background: "var(--c-surface)", borderRadius: 20, overflow: "hidden", width: "100%", maxWidth: 900, maxHeight: "92dvh", display: "flex", flexDirection: "column", boxShadow: "0 60px 150px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.05)" }}
           >
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M15 5L5 15M5 5l10 10" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /></svg>
-          </button>
-          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "clamp(16px,2.5vw,28px)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-              <span style={{ fontFamily: I, fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.45)", letterSpacing: "0.1em", textTransform: "uppercase" }}>{project.cat}</span>
-              <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 11 }}>·</span>
-              <span style={{ fontFamily: I, fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.45)", letterSpacing: "0.1em" }}>{project.year}</span>
-            </div>
-            <h2 style={{ fontFamily: U, fontWeight: 700, fontSize: "clamp(22px,3.5vw,40px)", color: "var(--c-text)", margin: 0, letterSpacing: "-0.03em", lineHeight: 1.1 }}>{project.title}</h2>
-          </div>
-        </div>
-        <div style={{ padding: "clamp(20px,3vw,36px)", display: "flex", flexDirection: "column", gap: 20, overflowY: "auto" }}>
-          <p style={{ fontFamily: I, fontSize: "clamp(14px,1.2vw,16px)", color: "var(--c-text-2)", margin: 0, lineHeight: 1.7 }}>{project.desc}</p>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            {project.tags.map(t => (
-              <span key={t} style={{ fontFamily: I, fontSize: 12, fontWeight: 500, color: "var(--c-tag-text)", background: "var(--c-tag-bg)", borderRadius: 999, padding: "6px 12px", border: "1px solid var(--c-border)" }}>{t}</span>
-            ))}
-          </div>
-          <div style={{ display: "flex", gap: 10, paddingTop: 4, borderTop: "1px solid var(--c-border)", marginTop: 4 }}>
-            {project.link && (
-              <a href={project.link} target="_blank" rel="noopener noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "var(--c-btn-primary-bg)", borderRadius: 10, padding: "11px 11px 11px 18px", textDecoration: "none", transition: "opacity 0.2s", flexShrink: 0 }}
-                onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
-                onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
+            <div style={{ position: "relative", flexShrink: 0 }}>
+              {project.img
+                ? <img src={project.img} alt={project.title} decoding="async" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
+                : <div style={{ width: "100%", aspectRatio: "16/9", background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <span style={{ fontFamily: "Urbanist,sans-serif", fontSize: "clamp(14px,2vw,22px)", fontWeight: 700, color: "rgba(255,255,255,0.15)", letterSpacing: "0.05em", textTransform: "uppercase", textAlign: "center", padding: "0 24px" }}>{project.title}</span>
+                  </div>
+              }
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(17,17,17,1) 0%, rgba(17,17,17,0.3) 50%, transparent 100%)" }} />
+              <button onClick={onClose} aria-label="Close popup"
+                style={{ position: "absolute", top: 16, right: 16, width: 38, height: 38, borderRadius: 8, background: "rgba(0,0,0,0.55)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "background 0.2s" }}
+                onMouseEnter={e => (e.currentTarget.style.background = "rgba(255,255,255,0.15)")}
+                onMouseLeave={e => (e.currentTarget.style.background = "rgba(0,0,0,0.55)")}
               >
-                <span style={{ fontFamily: I, fontSize: 14, fontWeight: 700, color: "var(--c-btn-primary-text)", whiteSpace: "nowrap" }}>View Project</span>
-                <div style={{ width: 30, height: 30, borderRadius: 8, background: "var(--c-btn-primary-arrow-bg)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M10 5l5 5-5 5" stroke="var(--c-btn-primary-arrow-stroke)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M15 5L5 15M5 5l10 10" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /></svg>
+              </button>
+              <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "clamp(16px,2.5vw,28px)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+                  <span style={{ fontFamily: I, fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.6)", letterSpacing: "0.1em", textTransform: "uppercase" }}>{project.cat}</span>
+                  <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 11 }}>·</span>
+                  <span style={{ fontFamily: I, fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.6)", letterSpacing: "0.1em" }}>{project.year}</span>
                 </div>
-              </a>
-            )}
-            <button onClick={onClose}
-              style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--c-subtle)", border: "1px solid var(--c-border-strong)", borderRadius: 10, padding: "11px 18px", cursor: "pointer", transition: "background 0.2s" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "var(--c-card2)")}
-              onMouseLeave={e => (e.currentTarget.style.background = "var(--c-subtle)")}
-            >
-              <span style={{ fontFamily: I, fontSize: 14, fontWeight: 600, color: "var(--c-text-2)" }}>Close</span>
-            </button>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
+                <h2 style={{ fontFamily: U, fontWeight: 700, fontSize: "clamp(22px,3.5vw,40px)", color: "#ffffff", margin: 0, letterSpacing: "-0.03em", lineHeight: 1.1 }}>{project.title}</h2>
+              </div>
+            </div>
+            <div style={{ padding: "clamp(20px,3vw,36px)", display: "flex", flexDirection: "column", gap: 20, overflowY: "auto", overscrollBehavior: "contain" }}>
+              <p style={{ fontFamily: I, fontSize: "clamp(14px,1.2vw,16px)", color: "var(--c-text-2)", margin: 0, lineHeight: 1.7 }}>{project.desc}</p>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {project.tags.map(t => (
+                  <span key={t} style={{ fontFamily: I, fontSize: 12, fontWeight: 500, color: "var(--c-tag-text)", background: "var(--c-tag-bg)", borderRadius: 999, padding: "6px 12px", border: "1px solid var(--c-border)" }}>{t}</span>
+                ))}
+              </div>
+              <div style={{ display: "flex", gap: 10, paddingTop: 12, borderTop: "1px solid var(--c-border)", marginTop: 4, flexWrap: "wrap" }}>
+                {project.link && (
+                  <ActionButton
+                    label="View Project"
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                )}
+                <ActionButton
+                  label="Close"
+                  variant="secondary"
+                  showArrow={false}
+                  onClick={onClose}
+                />
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
   );
 }
 
@@ -354,7 +348,7 @@ function SelectedWorks() {
   const [selected, setSelected] = useState<FeaturedProject | null>(null);
   return (
     <section style={{ background: "var(--c-bg)", padding: "4px 0" }}>
-      {selected && <ProjectPopup project={selected} onClose={() => setSelected(null)} />}
+      <ProjectPopup project={selected} onClose={() => setSelected(null)} />
       <Section>
         <div style={{ background: "var(--c-surface)", borderRadius: 16, padding: 8 }}>
           <motion.div
@@ -383,7 +377,7 @@ function SelectedWorks() {
               >
                 <div className="wc-img-wrap">
                   {p.img
-                    ? <img src={p.img} alt={p.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.45s ease" }} className="wc-img" />
+                    ? <img src={p.img} alt={p.title} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.45s ease" }} className="wc-img" />
                     : <div className="wc-img" style={{ width: "100%", height: "100%", background: `linear-gradient(135deg, #111 0%, #1c1c2e 100%)`, display: "flex", alignItems: "center", justifyContent: "center", transition: "transform 0.45s ease" }}>
                         <span style={{ fontFamily: "Urbanist,sans-serif", fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,0.12)", letterSpacing: "0.1em", textTransform: "uppercase", textAlign: "center", padding: "0 12px" }}>{p.title}</span>
                       </div>
@@ -658,11 +652,11 @@ export function NMKBand() {
             display: "flex", alignItems: "center", justifyContent: "center",
           }}
         >
-          <img src={footerBgImg} alt="" aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          <img src={footerBgImg} alt="" aria-hidden loading="lazy" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           {/* blue tint overlay */}
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(30,40,100,0.72) 0%, rgba(60,20,80,0.6) 100%)", mixBlendMode: "multiply" }} />
           <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.38)" }} />
-          <img src={nmkLogoImg} alt="NMK" style={{ position: "relative", zIndex: 1, height: "clamp(52px,9vw,130px)", objectFit: "contain", filter: "brightness(1.1)" }} />
+          <img src={nmkLogoImg} alt="NMK" loading="lazy" decoding="async" style={{ position: "relative", zIndex: 1, height: "clamp(52px,9vw,130px)", objectFit: "contain", filter: "brightness(1.1)" }} />
         </motion.div>
       </Section>
     </section>
@@ -758,6 +752,8 @@ export function ContactForm() {
     <img
       src={hadImg}
       alt="Design work"
+      loading="lazy"
+      decoding="async"
       style={{
         position: "absolute",
         inset: 0,
@@ -823,7 +819,7 @@ export function SharedFooter() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             style={{ background: "var(--c-card)", borderRadius: 12, padding: "clamp(20px,2.5vw,32px)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}
           >
-            <img src={nmkLogoImg} alt="NMK" style={{ height: 28, objectFit: "contain" }} />
+            <img src={nmkLogoImg} alt="NMK" loading="lazy" decoding="async" style={{ height: 28, objectFit: "contain" }} />
             <div className="footer-nav-links" style={{ display: "flex", gap: "clamp(16px,3vw,40px)", flexWrap: "wrap" }}>
               {([
                 { label: "Home", p: "home" },
@@ -848,7 +844,7 @@ export function SharedFooter() {
                 { icon: <Instagram size={16} />, href: "https://www.instagram.com/horcrux_designs_wave/", label: "Instagram" },
               ].map(s => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-                  style={{ width: 36, height: 36, borderRadius: 9, background: "var(--c-subtle)", border: "1px solid var(--c-border)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--c-text-2)", transition: "background 0.2s, color 0.2s" }}
+                  style={{ width: 36, height: 36, borderRadius: 8, background: "var(--c-subtle)", border: "1px solid var(--c-border)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--c-text-2)", transition: "background 0.2s, color 0.2s" }}
                   onMouseEnter={e => { e.currentTarget.style.background = "var(--c-card2)"; e.currentTarget.style.color = "var(--c-text)"; }}
                   onMouseLeave={e => { e.currentTarget.style.background = "var(--c-subtle)"; e.currentTarget.style.color = "var(--c-text-2)"; }}
                 >{s.icon}</a>

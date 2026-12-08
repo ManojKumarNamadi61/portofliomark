@@ -1,10 +1,11 @@
 import { motion } from "motion/react";
 import { usePage } from "../PageContext";
 import { NMKBand, ContactForm, SharedFooter } from "./Home";
+import { ActionButton } from "../components/ActionButton";
 
-import profileImg from "@/imports/HomePage/42827f7d40b6377532fe0a1ad710c187ed17b2d4.png";
-import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.png";
-import heroBgImg from "@/imports/HomePage/Hero-Background.png";
+import profileImg from "@/imports/HomePage/42827f7d40b6377532fe0a1ad710c187ed17b2d4.webp";
+import nmkLogoImg from "@/imports/HomePage/Logo-Without-BG.webp";
+import heroBgImg from "@/imports/HomePage/Hero-Background.webp";
 import resumePdf from "@/imports/NamadiManojKumar_Resume_2026.pdf.pdf";
 
 const I = "Urbanist,sans-serif";
@@ -21,41 +22,7 @@ function Section({ children, style }: { children: React.ReactNode; style?: React
 }
 
 function PillBtn({ label, dark = false, onClick }: { label: string; dark?: boolean; onClick?: () => void }) {
-  return (
-    <>
-      <button onClick={onClick}
-        className="pill-btn"
-        style={{ display: "inline-flex", alignItems: "center", gap: 6, background: dark ? "var(--c-pill-dark-bg)" : "var(--c-btn-primary-bg)", borderRadius: 8, padding: "8px 8px 8px 16px", cursor: "pointer", transition: "opacity 0.2s", border: dark ? "1px solid var(--c-pill-dark-border)" : "none", flexShrink: 0 }}
-        onMouseEnter={e => (e.currentTarget.style.opacity = "0.82")}
-        onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
-      >
-        <span className="pill-btn-label" style={{ fontFamily: I, fontSize: 14, fontWeight: 500, color: dark ? "var(--c-text)" : "var(--c-btn-primary-text)", whiteSpace: "nowrap" }}>{label}</span>
-        <div className="pill-btn-arrow" style={{ width: 30, height: 30, borderRadius: 8, background: dark ? "var(--c-subtle)" : "var(--c-btn-primary-arrow-bg)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-          <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
-            <path d="M4.17 10h11.67M10 4.17L15.83 10 10 15.83" stroke={dark ? "var(--c-btn-ghost-arrow-stroke)" : "var(--c-btn-primary-arrow-stroke)"} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      </button>
-      <style>{`
-        .pill-btn{border-radius:8px!important}
-        .pill-btn-arrow{border-radius:6px!important}
-        @media(max-width:1280px){
-          .pill-btn{border-radius:6px!important}
-          .pill-btn-arrow{border-radius:5px!important}
-        }
-        @media(max-width:768px){
-          .pill-btn{padding:6px 6px 6px 12px!important;gap:5px!important;border-radius:4px!important}
-          .pill-btn-label{font-size:12px!important}
-          .pill-btn-arrow{width:24px!important;height:24px!important;border-radius:3px!important}
-        }
-        @media(max-width:480px){
-          .pill-btn{padding:5px 5px 5px 10px!important;border-radius:2px!important}
-          .pill-btn-label{font-size:11px!important}
-          .pill-btn-arrow{width:20px!important;height:20px!important;border-radius:2px!important}
-        }
-      `}</style>
-    </>
-  );
+  return <ActionButton label={label} variant={dark ? "secondary" : "primary"} onClick={onClick} />;
 }
 
 /* ── Bio ─────────────────────────────────────────────── */
@@ -78,7 +45,7 @@ function Bio() {
               transition={{ duration: 0.85 }}
               style={{ background: "var(--c-card)", borderRadius: 12, overflow: "hidden", minHeight: "clamp(300px,40vw,560px)" }}
             >
-              <img src={profileImg} alt="Namadi Manoj Kumar" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
+              <img src={profileImg} alt="Namadi Manoj Kumar" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 40 }}
